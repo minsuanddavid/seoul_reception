@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Minsu &amp; David</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;500;600&family=Nanum+Pen+Script&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+
+/* VOICE occasion, quiet, antique and quaint in a Korean way
+   IDEA walking through the Korea House gate: a tiled gate roof and lintel at the top, timber posts framing the whole page
+   PICTURE the hero card with carved wedding ducks; the couple's photo at the close
+   COLOUR paper ground, wood-brown ink, cheong-hong (blue and red) accents, bojagi patchwork for colour
+   TYPE Cormorant Garamond for display (Noto Serif KR for hanja), Gowun Batang for text
+   LAYOUT laptop: gate across the top, posts down both sides, framed hero card; phone: thinner posts, one column */
+:root{color-scheme:light;--bg:#f6f3ec;--ink:#33241a;--mute:#6e6255;--line:#dbd1c3;--band:#eee8de;--card:#fbf9f4;--wood:#4b3324;--on-wood:#f6f3ec;--hong:#b23a2e;--cheong:#2b4a8b;--post:clamp(9px,1.4vw,18px);--en:"Petit Formal Script",cursive;--en-scale:.8;--name:"Noto Serif KR",Georgia,serif;--name-weight:600;--disp:"Cormorant Garamond","Noto Serif KR",Georgia,serif;--text:"Gowun Batang","Noto Serif KR",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr,72px) + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16.5px/1.8 var(--text);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,6vw,96px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.gatetop{position:relative;height:clamp(64px,7vw,84px)}
+.gatetop svg,.boja svg,.lanterns svg{position:absolute;inset:0;width:100%;height:100%}
+.site{border-inline:var(--post) solid var(--wood);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--wood) 70%,#000),inset -3px 0 0 color-mix(in srgb,var(--wood) 70%,#000)}
+.stepstone{height:16px;background:#d3cfc8;border-top:1px solid #bdb8b0;box-shadow:inset 0 -4px 0 #c4bfb7}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mono{font:600 21px var(--disp);text-decoration:none}
+nav{display:flex;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap;align-items:center;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:2px;background:var(--wood);color:var(--on-wood);border:0;font:400 15px var(--text);text-decoration:none;cursor:pointer;letter-spacing:.02em}
+.btn:hover{filter:brightness(1.15)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.choice input:focus-visible+span{outline:2px solid var(--cheong);outline-offset:2px}
+nav .btn{min-height:38px;padding:0 16px;color:var(--on-wood)}
+.frame{position:relative;border:1px solid var(--wood);padding:7px}
+.frame>.in{position:relative;border:1px solid color-mix(in srgb,var(--wood) 50%,transparent);background:var(--card)}
+.hero{padding-top:clamp(104px,10vw,128px)}
+.card-hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(32px,5vw,72px);align-items:center;padding:clamp(32px,5vw,64px)}
+.ducks{position:absolute;bottom:calc(100% - 3px);right:clamp(16px,3vw,40px);width:clamp(140px,14vw,184px);height:auto}
+.boja{display:block;position:relative;height:16px}
+.knotband{position:relative}
+.knot{position:absolute;left:50%;top:50%;width:52px;height:96px;transform:translate(-50%,-39.5px);pointer-events:none}
+.lanterns{position:relative;height:64px;margin-bottom:clamp(28px,4vw,48px)}
+h1.pair{display:inline-grid;grid-template-columns:max-content max-content;column-gap:clamp(16px,2vw,28px);align-items:baseline;margin:0;font-weight:400}
+.pair .en{font:var(--en-style,normal) var(--en-weight,400) calc(clamp(52px,7.2vw,92px) * var(--en-scale,1))/1.15 var(--en);letter-spacing:0;color:var(--ink);grid-column:1;padding-right:.18em}
+.pair .ko{font:500 clamp(20px,2.2vw,26px)/1 "Noto Serif KR",serif;letter-spacing:.06em;color:var(--wood);grid-column:2}
+.pair .amp{display:block;font:400 clamp(30px,3.6vw,44px)/1.25 var(--en);color:var(--hong);grid-column:1;justify-self:center}
+.sub{font-size:clamp(17px,1.8vw,20px);margin:10px 0 0;color:var(--mute)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin-bottom:16px}
+.day{padding:14px 8px 12px;text-align:center}
+.day+.day{border-left:1px solid var(--line)}
+.day b{display:block;font:500 clamp(46px,5.6vw,66px)/1 var(--disp);color:var(--wood)}
+.day span{display:block;font-size:14px;color:var(--mute);margin-top:8px}
+.window{font-size:16.5px;margin:0 0 18px}
+h2{display:flex;align-items:center;gap:14px;font:500 clamp(34px,4.6vw,50px)/1.1 var(--disp);letter-spacing:-.01em;margin:0 0 26px}
+h2::before{content:"";flex:none;width:30px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='14' fill='%234f8a77'/%3E%3Ccircle cx='15' cy='15' r='11.2' fill='none' stroke='%23a6cbbd' stroke-width='.8'/%3E%3Cg fill='%23c7e0d6'%3E%3Ccircle cx='15' cy='5.6' r='1'/%3E%3Ccircle cx='21.6' cy='8.4' r='1'/%3E%3Ccircle cx='24.4' cy='15' r='1'/%3E%3Ccircle cx='21.6' cy='21.6' r='1'/%3E%3Ccircle cx='15' cy='24.4' r='1'/%3E%3Ccircle cx='8.4' cy='21.6' r='1'/%3E%3Ccircle cx='5.6' cy='15' r='1'/%3E%3Ccircle cx='8.4' cy='8.4' r='1'/%3E%3C/g%3E%3Cg fill='%23dcece5'%3E%3Cellipse cx='15' cy='11' rx='2' ry='3.6'/%3E%3Cellipse cx='15' cy='19' rx='2' ry='3.6'/%3E%3Cellipse cx='11' cy='15' rx='3.6' ry='2'/%3E%3Cellipse cx='19' cy='15' rx='3.6' ry='2'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='1.8' fill='%234f8a77'/%3E%3C/svg%3E") center/contain no-repeat}
+.h2ko{font:500 .5em/1 "Noto Serif KR",serif;color:var(--wood);letter-spacing:.06em;vertical-align:.18em}
+h3{font:500 17.5px/1.45 var(--text);margin:0}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+.lede{font-size:18px;max-width:60ch}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}
+.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sched li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.sched .k{font:500 clamp(27px,3vw,34px)/1.1 var(--disp);color:var(--wood);font-variant-numeric:lining-nums}
+.sched li p{margin:6px 0 0}
+.steps li{grid-template-columns:4.6em minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);padding:26px}
+.venue{position:sticky;top:90px}
+.venue .ko{font:400 15px "Noto Serif KR",serif;color:var(--mute);margin-left:8px}
+.venue p{margin-top:8px}
+.venue dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.venue dt{color:var(--mute)}
+.venue dd{margin:0}
+.intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));transition:opacity .7s ease}
+.intro.gone{opacity:0;pointer-events:none}
+.intro .skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));font:400 14px var(--text);color:var(--mute);background:none;border:0;cursor:pointer;min-height:40px;padding:0 6px}
+.intro .hint{font-size:15px;color:var(--mute);margin:0;transition:opacity .4s}
+.env{--h:min(56vh,500px);position:relative;height:var(--h);width:calc(var(--h) / 2.5);margin-top:calc(var(--h) * .44);perspective:1200px;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.env:focus-visible{outline:2px solid var(--cheong);outline-offset:8px}
+.hanji{background-color:#f8f5ee;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='260'%3E%3Cfilter%20id='c'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.015'%20numOctaves='3'%20seed='3'/%3E%3CfeColorMatrix%20values='0%200%200%200%20.55%200%200%200%200%20.5%200%200%200%200%20.42%200%200%200%20.06%200'/%3E%3C/filter%3E%3Crect%20width='260'%20height='260'%20filter='url(%23c)'/%3E%3Cg%20fill='none'%20stroke-linecap='round'%3E%3Cpath%20d='M162.0%20192.9C185.1%20194.4%20189.2%20178.3%20217.5%20171.9'%20stroke='rgba(150,128,98,0.13)'%20stroke-width='0.56'/%3E%3Cpath%20d='M234.2%2029.4C235.4%2044.9%20225.1%2051.7%20235.1%2071.8'%20stroke='rgba(150,128,98,0.07)'%20stroke-width='0.67'/%3E%3Cpath%20d='M199.1%2041.5C214.1%2049.1%20214.4%2079.0%20237.3%2087.0'%20stroke='rgba(150,128,98,0.07)'%20stroke-width='0.39'/%3E%3Cpath%20d='M255.4%20226.8C266.8%20227.8%20270.7%20230.4%20287.5%20218.9'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.69'/%3E%3Cpath%20d='M232.4%2077.7C231.4%2079.5%20240.6%20100.7%20250.9%20109.5'%20stroke='rgba(150,128,98,0.05)'%20stroke-width='0.57'/%3E%3Cpath%20d='M87.9%2080.6C64.3%2082.6%2052.3%2076.6%2027.7%2087.9'%20stroke='rgba(150,128,98,0.13)'%20stroke-width='0.31'/%3E%3Cpath%20d='M194.9%20219.7C193.7%20215.2%20188.1%20198.5%20199.4%20201.3'%20stroke='rgba(150,128,98,0.06)'%20stroke-width='0.68'/%3E%3Cpath%20d='M51.1%20196.5C68.4%20185.8%2092.5%20186.4%20113.1%20172.9'%20stroke='rgba(150,128,98,0.06)'%20stroke-width='0.60'/%3E%3Cpath%20d='M207.3%20223.5C205.3%20218.1%20221.9%20227.5%20226.0%20216.9'%20stroke='rgba(150,128,98,0.08)'%20stroke-width='0.67'/%3E%3Cpath%20d='M141.7%2081.2C138.3%2084.4%20155.5%20111.6%20156.9%20112.2'%20stroke='rgba(150,128,98,0.06)'%20stroke-width='0.32'/%3E%3Cpath%20d='M256.5%20138.7C259.4%20158.1%20257.7%20162.9%20259.7%20177.7'%20stroke='rgba(150,128,98,0.05)'%20stroke-width='0.67'/%3E%3Cpath%20d='M8.5%20128.3C27.0%20152.2%2038.8%20163.8%2050.5%20173.4'%20stroke='rgba(150,128,98,0.06)'%20stroke-width='0.47'/%3E%3Cpath%20d='M38.8%20219.6C38.3%20229.9%2027.3%20225.1%206.9%20229.3'%20stroke='rgba(150,128,98,0.09)'%20stroke-width='0.59'/%3E%3Cpath%20d='M124.6%2075.7C129.9%2095.7%20149.3%2098.7%20148.2%20106.7'%20stroke='rgba(150,128,98,0.09)'%20stroke-width='0.44'/%3E%3Cpath%20d='M23.2%2070.8C33.4%2062.2%2054.7%2046.0%2062.6%2027.4'%20stroke='rgba(150,128,98,0.10)'%20stroke-width='0.60'/%3E%3Cpath%20d='M94.5%20183.2C89.2%20187.9%2068.9%20194.0%2062.0%20186.1'%20stroke='rgba(150,128,98,0.10)'%20stroke-width='0.53'/%3E%3Cpath%20d='M3.0%20142.2C-2.6%20139.5%20-3.7%20130.1%20-11.7%20114.9'%20stroke='rgba(150,128,98,0.08)'%20stroke-width='0.56'/%3E%3Cpath%20d='M191.8%20215.3C205.8%20209.1%20214.5%20204.5%20211.8%20185.1'%20stroke='rgba(150,128,98,0.09)'%20stroke-width='0.51'/%3E%3Cpath%20d='M43.2%20217.5C25.2%20225.1%204.2%20217.2%20-22.9%20227.0'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.53'/%3E%3Cpath%20d='M173.0%20109.4C178.4%2097.4%20168.7%2069.7%20180.8%2059.6'%20stroke='rgba(150,128,98,0.09)'%20stroke-width='0.56'/%3E%3Cpath%20d='M56.9%20178.3C72.6%20177.2%2080.4%20179.7%20106.0%20191.6'%20stroke='rgba(150,128,98,0.08)'%20stroke-width='0.37'/%3E%3Cpath%20d='M50.3%209.3C42.3%2020.6%2024.7%2036.4%2019.5%2038.1'%20stroke='rgba(150,128,98,0.05)'%20stroke-width='0.46'/%3E%3Cpath%20d='M72.4%20106.6C73.8%2090.4%2082.4%2084.7%2084.1%2085.7'%20stroke='rgba(150,128,98,0.09)'%20stroke-width='0.44'/%3E%3Cpath%20d='M151.0%20249.2C139.8%20261.7%20113.5%20261.5%2098.1%20278.6'%20stroke='rgba(150,128,98,0.10)'%20stroke-width='0.53'/%3E%3Cpath%20d='M248.9%20251.7C247.0%20254.9%20221.6%20279.4%20219.4%20291.6'%20stroke='rgba(150,128,98,0.10)'%20stroke-width='0.36'/%3E%3Cpath%20d='M163.7%20231.7C146.9%20232.7%20150.6%20239.6%20129.5%20247.4'%20stroke='rgba(150,128,98,0.13)'%20stroke-width='0.67'/%3E%3Cpath%20d='M154.9%2067.6C130.5%2064.5%20119.1%2068.5%2085.9%2069.2'%20stroke='rgba(150,128,98,0.07)'%20stroke-width='0.49'/%3E%3Cpath%20d='M31.7%20161.6C33.7%20181.2%2014.7%20188.4%2020.7%20201.2'%20stroke='rgba(150,128,98,0.07)'%20stroke-width='0.67'/%3E%3Cpath%20d='M203.3%2063.9C219.0%2068.4%20217.3%2080.8%20221.3%2090.2'%20stroke='rgba(150,128,98,0.10)'%20stroke-width='0.54'/%3E%3Cpath%20d='M193.3%2030.7C188.0%2045.5%20177.3%2067.4%20175.3%2085.4'%20stroke='rgba(150,128,98,0.09)'%20stroke-width='0.44'/%3E%3Cpath%20d='M193.7%20153.6C192.7%20168.5%20201.3%20167.6%20193.4%20173.5'%20stroke='rgba(150,128,98,0.05)'%20stroke-width='0.61'/%3E%3Cpath%20d='M111.2%20149.7C98.6%20144.5%2084.5%20120.8%2074.2%20109.2'%20stroke='rgba(150,128,98,0.12)'%20stroke-width='0.38'/%3E%3Cpath%20d='M77.1%20215.8C84.6%20208.4%2080.1%20209.3%2088.1%20197.4'%20stroke='rgba(150,128,98,0.12)'%20stroke-width='0.36'/%3E%3Cpath%20d='M124.4%20142.8C110.4%20157.1%20116.6%20159.4%20103.1%20181.1'%20stroke='rgba(150,128,98,0.07)'%20stroke-width='0.63'/%3E%3Cpath%20d='M205.9%20172.5C214.3%20176.2%20207.7%20150.9%20202.5%20153.5'%20stroke='rgba(150,128,98,0.12)'%20stroke-width='0.39'/%3E%3Cpath%20d='M167.9%20247.6C175.8%20269.5%20185.0%20277.0%20204.4%20288.8'%20stroke='rgba(150,128,98,0.08)'%20stroke-width='0.36'/%3E%3Cpath%20d='M161.8%2011.3C147.6%207.8%20152.0%2026.9%20144.7%2027.6'%20stroke='rgba(150,128,98,0.12)'%20stroke-width='0.35'/%3E%3Cpath%20d='M112.2%2081.8C104.8%2080.3%2070.9%2087.9%2063.1%2085.0'%20stroke='rgba(150,128,98,0.06)'%20stroke-width='0.55'/%3E%3Cpath%20d='M131.5%20236.7C115.6%20227.1%20104.2%20220.4%2097.5%20204.5'%20stroke='rgba(150,128,98,0.09)'%20stroke-width='0.35'/%3E%3Cpath%20d='M60.9%2096.5C73.2%20116.4%2068.6%20133.4%2085.1%20147.4'%20stroke='rgba(150,128,98,0.06)'%20stroke-width='0.35'/%3E%3Cpath%20d='M154.4%2062.0C130.1%2070.5%20103.4%2071.7%2091.3%2069.8'%20stroke='rgba(150,128,98,0.05)'%20stroke-width='0.36'/%3E%3Cpath%20d='M247.5%20177.1C264.3%20186.9%20268.5%20182.9%20269.6%20196.8'%20stroke='rgba(150,128,98,0.10)'%20stroke-width='0.44'/%3E%3Cpath%20d='M61.1%2086.6C49.3%2092.8%2048.6%20116.4%2032.1%20127.3'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.47'/%3E%3Cpath%20d='M221.4%20134.5C211.8%20125.3%20184.5%20110.9%20177.7%20112.9'%20stroke='rgba(150,128,98,0.07)'%20stroke-width='0.32'/%3E%3Cpath%20d='M231.2%20125.1C249.6%20132.9%20271.6%20123.7%20288.7%20125.2'%20stroke='rgba(150,128,98,0.09)'%20stroke-width='0.34'/%3E%3Cpath%20d='M40.2%2041.4C38.5%2042.5%2016.7%2053.2%2012.0%2066.0'%20stroke='rgba(150,128,98,0.06)'%20stroke-width='0.41'/%3E%3Cpath%20d='M61.1%20125.3C64.3%20131.1%2076.4%20122.9%2078.6%20116.3'%20stroke='rgba(150,128,98,0.09)'%20stroke-width='0.68'/%3E%3Cpath%20d='M30.7%20173.8C30.2%20157.4%2014.7%20144.9%2015.5%20144.4'%20stroke='rgba(150,128,98,0.07)'%20stroke-width='0.33'/%3E%3Cpath%20d='M104.3%20253.1C99.0%20260.1%2099.7%20280.1%2090.3%20287.3'%20stroke='rgba(150,128,98,0.06)'%20stroke-width='0.40'/%3E%3Cpath%20d='M174.8%20244.5C168.8%20241.8%20135.1%20264.5%20128.0%20266.3'%20stroke='rgba(150,128,98,0.08)'%20stroke-width='0.32'/%3E%3Cpath%20d='M142.6%20257.3C125.7%20260.7%20133.1%20281.1%20116.1%20293.7'%20stroke='rgba(150,128,98,0.12)'%20stroke-width='0.32'/%3E%3Cpath%20d='M63.3%2013.1C70.3%2016.0%2083.1%2013.6%2099.2%2027.4'%20stroke='rgba(150,128,98,0.05)'%20stroke-width='0.69'/%3E%3Cpath%20d='M46.6%20132.2C25.7%20126.0%2013.6%20128.1%208.5%20124.6'%20stroke='rgba(150,128,98,0.12)'%20stroke-width='0.54'/%3E%3Cpath%20d='M222.8%2055.7C216.4%2055.6%20208.2%2055.2%20204.4%2051.1'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.67'/%3E%3Cpath%20d='M80.0%20116.8C75.6%20132.8%2078.3%20161.9%2089.9%20176.9'%20stroke='rgba(150,128,98,0.12)'%20stroke-width='0.43'/%3E%3Cpath%20d='M33.8%2021.3C41.1%2028.0%2046.2%2022.8%2060.3%2036.8'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.32'/%3E%3Cpath%20d='M52.0%2074.4C60.4%2077.8%2077.1%2089.8%2082.5%2096.1'%20stroke='rgba(150,128,98,0.12)'%20stroke-width='0.56'/%3E%3Cpath%20d='M197.5%20149.4C206.1%20146.2%20213.1%20128.7%20214.2%20112.0'%20stroke='rgba(150,128,98,0.07)'%20stroke-width='0.62'/%3E%3Cpath%20d='M99.4%2033.9C98.1%2043.6%20102.0%2037.5%20109.8%2052.6'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.52'/%3E%3Cpath%20d='M7.1%2013.2C9.2%2028.5%20-0.8%2020.6%20-8.3%2032.5'%20stroke='rgba(150,128,98,0.08)'%20stroke-width='0.44'/%3E%3Cpath%20d='M85.9%203.2C97.9%20-19.0%20101.3%20-31.6%20108.4%20-39.6'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.48'/%3E%3Cpath%20d='M244.0%20206.6C249.1%20213.1%20236.2%20220.0%20234.1%20228.7'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.67'/%3E%3Cpath%20d='M138.5%20252.1C157.6%20260.3%20155.3%20281.3%20177.5%20281.8'%20stroke='rgba(150,128,98,0.05)'%20stroke-width='0.53'/%3E%3Cpath%20d='M125.3%20229.3C123.6%20235.7%20132.0%20251.2%20133.6%20266.8'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.40'/%3E%3Cpath%20d='M91.5%2064.5C110.7%2047.7%20114.0%2018.9%20128.5%206.3'%20stroke='rgba(150,128,98,0.12)'%20stroke-width='0.50'/%3E%3Cpath%20d='M9.8%2044.1C16.3%2030.6%2012.7%2025.6%205.1%2021.4'%20stroke='rgba(150,128,98,0.10)'%20stroke-width='0.65'/%3E%3Cpath%20d='M162.0%20208.1C174.6%20210.6%20180.5%20207.4%20199.5%20210.5'%20stroke='rgba(150,128,98,0.08)'%20stroke-width='0.31'/%3E%3Cpath%20d='M81.1%2099.5C75.0%2095.7%2079.3%2081.0%2068.8%2058.6'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.57'/%3E%3Cpath%20d='M139.5%20207.7C133.0%20201.4%20115.0%20185.7%20108.9%20187.2'%20stroke='rgba(150,128,98,0.06)'%20stroke-width='0.44'/%3E%3Cpath%20d='M150.9%20197.5C153.1%20210.0%20142.5%20223.0%20131.6%20249.2'%20stroke='rgba(150,128,98,0.11)'%20stroke-width='0.57'/%3E%3C/g%3E%3Cg%20fill='rgba(140,118,90,.16)'%3E%3Ccircle%20cx='248.8'%20cy='233.3'%20r='0.81'/%3E%3Ccircle%20cx='217.9'%20cy='192.0'%20r='0.77'/%3E%3Ccircle%20cx='54.3'%20cy='134.3'%20r='0.94'/%3E%3Ccircle%20cx='62.2'%20cy='253.4'%20r='0.73'/%3E%3Ccircle%20cx='102.3'%20cy='0.8'%20r='0.63'/%3E%3Ccircle%20cx='46.3'%20cy='169.8'%20r='0.94'/%3E%3Ccircle%20cx='236.6'%20cy='159.5'%20r='0.63'/%3E%3Ccircle%20cx='28.3'%20cy='179.1'%20r='0.73'/%3E%3Ccircle%20cx='186.0'%20cy='97.2'%20r='0.93'/%3E%3Ccircle%20cx='55.3'%20cy='79.5'%20r='0.56'/%3E%3Ccircle%20cx='161.8'%20cy='233.3'%20r='0.50'/%3E%3Ccircle%20cx='164.5'%20cy='199.3'%20r='0.53'/%3E%3Ccircle%20cx='16.3'%20cy='147.1'%20r='0.90'/%3E%3Ccircle%20cx='228.4'%20cy='189.3'%20r='0.65'/%3E%3Ccircle%20cx='110.6'%20cy='137.5'%20r='0.94'/%3E%3Ccircle%20cx='78.6'%20cy='73.0'%20r='0.76'/%3E%3Ccircle%20cx='251.3'%20cy='48.7'%20r='0.42'/%3E%3Ccircle%20cx='30.1'%20cy='146.3'%20r='0.76'/%3E%3Ccircle%20cx='47.8'%20cy='49.5'%20r='0.76'/%3E%3Ccircle%20cx='168.1'%20cy='179.5'%20r='0.84'/%3E%3Ccircle%20cx='16.0'%20cy='126.0'%20r='0.90'/%3E%3Ccircle%20cx='248.9'%20cy='82.8'%20r='0.91'/%3E%3Ccircle%20cx='167.7'%20cy='240.9'%20r='0.54'/%3E%3Ccircle%20cx='181.2'%20cy='218.6'%20r='0.69'/%3E%3Ccircle%20cx='26.2'%20cy='50.3'%20r='0.49'/%3E%3Ccircle%20cx='24.1'%20cy='39.5'%20r='0.77'/%3E%3Ccircle%20cx='27.3'%20cy='197.1'%20r='0.84'/%3E%3Ccircle%20cx='212.3'%20cy='209.0'%20r='0.83'/%3E%3C/g%3E%3C/svg%3E")}
+.env .back{position:absolute;inset:0;background-color:#ece6da;border-radius:2px}
+.env .card{position:absolute;left:9%;right:9%;top:2%;height:95%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16% 8% 0;box-shadow:0 1px 3px rgba(60,40,20,.18);transition:transform 1s cubic-bezier(.2,.8,.2,1);z-index:2}
+.env .card .nm{font:400 calc(var(--h) * .056)/1.15 var(--en);color:var(--ink)}
+.env .card .nm i{display:block;font-style:normal;color:var(--hong);font-size:.8em;line-height:1.2}
+.env .card .ko{font:500 calc(var(--h) * .03)/1 "Noto Serif KR",serif;letter-spacing:.08em;color:var(--wood);margin:calc(var(--h) * .03) 0 calc(var(--h) * .028)}
+.env .card .when{font-size:calc(var(--h) * .028);line-height:1.55;color:var(--mute)}
+.env .front{position:absolute;inset:0;z-index:3;border-radius:2px;box-shadow:0 2px 3px rgba(60,40,20,.14),0 20px 36px -20px rgba(60,40,20,.45)}
+.env .to{position:absolute;left:0;right:0;top:58%;text-align:center;font:400 calc(var(--h) * .046)/1.2 var(--en);color:var(--wood)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:15%;z-index:4;transform-origin:50% 0;transition:transform .75s ease-in-out;transform-style:preserve-3d}
+.env .flap span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,100% 0,95% 82%,90% 100%,10% 100%,5% 82%)}
+.env .flap .out{filter:drop-shadow(0 1px 1.5px rgba(60,40,20,.3))}
+.env .flap .in{background:#e3bcbc;transform:rotateX(180deg)}
+.env .knot2{position:absolute;left:50%;top:15%;width:38px;height:71px;transform:translate(-50%,-38%);z-index:5;transition:opacity .4s ease,transform .5s ease;pointer-events:none}
+.intro.open .knot2{opacity:0;transform:translate(-50%,-10%)}
+.intro.open .flap{transform:rotateX(180deg)}
+.intro.open .hint{opacity:0}
+.intro.rise .flap{z-index:1}
+.intro.rise .card{transform:translateY(-52%)}
+@media(prefers-reduced-motion:reduce){.intro,.env .card,.env .flap,.env .knot2{transition:none}}
+.tint{background:var(--band)}
+.mapslot{aspect-ratio:16/9;border:1px dashed color-mix(in srgb,var(--wood) 35%,transparent);background:var(--card);display:grid;place-items:center;color:var(--mute);overflow:hidden}
+.mapslot p{margin:0}
+.mapslot iframe{width:100%;height:100%;border:0;display:block}
+.mapslot.has-map{border:0;background:none;border-radius:12px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px 28px;margin-top:8px}
+.act svg{display:block;width:100%;max-width:300px;height:auto;margin-bottom:14px}
+.act h3{margin-bottom:6px;border-top:1px solid var(--wood);padding-top:12px}
+.act p{color:var(--mute);margin:0}
+.temps{display:flex;gap:24px;margin:6px 0 12px}
+.temps b{display:block;font:500 32px/1.1 var(--disp);color:var(--wood);white-space:nowrap}
+.temps small{color:var(--mute);font-size:14px}
+details{border-top:1px solid var(--line);padding:15px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cheong);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:10px 0 0;color:var(--mute)}
+.acc summary{font-weight:700;font-size:18px;align-items:baseline}
+.acc summary .ko{font:400 15px "Noto Serif KR",serif;color:var(--mute);margin-left:8px;margin-right:auto}
+.acc .temps{margin-top:12px}
+.side{margin:4px 0 0}
+.side dt{font-weight:700;margin-top:14px}
+.side .ko{font:400 15px "Noto Serif KR",serif;color:var(--mute);margin-left:6px}
+.side dd{margin:2px 0 0;color:var(--mute)}
+.side .how{font-size:15px;color:var(--wood);margin-top:6px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.full{grid-column:1/-1}
+.f{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
+input[type=text],input[type=email],textarea{width:100%;font:400 16px var(--text);color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:2px;padding:11px 13px}
+textarea{min-height:88px;resize:vertical}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0}
+.choice span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:2px;cursor:pointer;background:var(--bg)}
+.choice input:checked+span{background:var(--wood);border-color:var(--wood);color:var(--on-wood)}
+.plus{display:grid;gap:12px}
+.err{color:var(--hong);font-size:14px;min-height:1.2em;margin:0}
+.done h3{margin-bottom:6px}
+.done dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px;margin:16px 0 12px}
+.done dt{color:var(--mute)}
+.done dd{margin:0}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--hong);text-decoration:underline;cursor:pointer;min-height:44px}
+.close{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.close img{display:block;width:100%;height:auto}
+.photo{position:relative;margin:0}
+.photo.mat{background:none;padding:clamp(16px,2.4vw,28px) clamp(16px,2.4vw,28px) clamp(34px,4.6vw,56px);filter:drop-shadow(0 1px 1px rgba(60,40,20,.18)) drop-shadow(0 6px 10px rgba(60,40,20,.1))}
+.photo.mat img{outline:1px solid rgba(60,40,20,.16);outline-offset:3px}
+.photo img{position:relative}
+.photo .paper{display:none}
+.photo.mat .paper{display:block;position:absolute;inset:-8px;pointer-events:none}
+.photo .paper svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.signoff p{font-size:19px;line-height:1.75;max-width:34ch}
+.signoff .heart{width:.62em;height:.62em;vertical-align:.02em;margin-left:.12em}
+.signoff .sig{font:400 clamp(36px,3.8vw,44px)/1.1 "Nanum Pen Script",cursive;color:var(--wood);margin-top:14px}
+footer{background-color:var(--band);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='34'%3E%3Cg fill='none' stroke='%2398c2b2' stroke-width='1.2'%3E%3Cpath d='M0 .5H64M0 17.5H64M.5 0V17M32.5 17V34'/%3E%3C/g%3E%3C/svg%3E")}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer .plate{background:var(--band);padding:4px 10px 4px 0}
+.phones{margin:0;line-height:1.7}
+.phones a,footer a{text-decoration:none;white-space:nowrap}
+.foot-names{font:500 clamp(34px,4.2vw,46px)/1 var(--disp)}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:860px){.card-hero .in{grid-template-columns:minmax(0,1fr)}.two,.close{grid-template-columns:minmax(0,1fr);gap:32px}.grid{grid-template-columns:minmax(0,1fr)}.venue{position:static}.photo{max-width:480px}}
+@media(max-width:600px){h1.pair{grid-template-columns:max-content}.pair .ko{grid-column:1;font-size:19px;margin:.15em 0 .35em .15em}.pair .en{padding-right:0}header{padding-block:8px 10px}header .mono{display:block;text-align:center;font-size:18px;line-height:1.2;margin-bottom:6px}header .wrap{display:block}nav{flex-wrap:nowrap;justify-content:space-between;gap:10px;font-size:14.5px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap}nav .btn{min-height:34px;padding:0 12px}form{grid-template-columns:minmax(0,1fr)}.sched li{gap:16px}.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Invitation from Minsu and David" hidden>
+  <button type="button" class="skip" id="introSkip">Skip</button>
+  <button type="button" class="env" id="introEnv" aria-label="Open the invitation">
+    <span class="back"></span>
+    <span class="card hanji"><span class="nm">Minsu<i>&amp;</i>David</span><span class="ko" lang="ko">민수 &amp; 데이빗</span><span class="when">June 3, 4 or 5, 2027<br>Korea House, Seoul</span></span>
+    <span class="front hanji"><span class="to" id="introTo">For you</span></span>
+    <span class="flap"><span class="out hanji"></span><span class="in"></span></span>
+    <svg class="knot2" viewBox="0 0 52 96" aria-hidden="true"><use href="#knot"/></svg>
+  </button>
+  <p class="hint">Tap to open</p>
+</div>
+<div class="gatetop" id="gatetop" aria-hidden="true"></div>
+<div class="site">
+<header class="gut">
+  <div class="wrap">
+    <a class="mono" href="#top">M &amp; D</a>
+    <nav>
+      <a href="#plan">Plan</a>
+      <a href="#day">The day</a>
+      <a href="#seoul" lang="ko">서울</a>
+      <a href="#travel">Travel</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="#rsvp">RSVP</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="knot" viewBox="0 0 52 96">
+    <g fill="none" stroke="#b23a2e" stroke-width="2.4" stroke-linecap="round">
+      <path d="M24 33.3 C18 26 19 13 26 9 C33 13 34 26 28 33.3"/>
+      <path d="M16.5 36.5 C11 32 4 33 3 39.5 C4 46 11 47 16.5 42.5"/>
+      <path d="M35.5 36.5 C41 32 48 33 49 39.5 C48 46 41 47 35.5 42.5"/>
+      <circle cx="22.5" cy="39.5" r="6.5"/>
+      <circle cx="29.5" cy="39.5" r="6.5"/>
+      <path d="M16 39.5 A6.5 6.5 0 0 1 29 39.5" stroke="var(--bg)" stroke-width="5.5"/>
+      <path d="M16 39.5 A6.5 6.5 0 0 1 29 39.5"/>
+      <path d="M23 39.5 A6.5 6.5 0 0 0 36 39.5" stroke="var(--bg)" stroke-width="5.5"/>
+      <path d="M23 39.5 A6.5 6.5 0 0 0 36 39.5"/>
+      <path d="M24 46 C23 58 21 68 20 78"/>
+      <path d="M28 46 C29 58 31 68 32 78"/>
+      <path d="M20 78 L16.5 93 M20 78 L19 94 M20 78 L21.5 93.5 M32 78 L30.5 93.5 M32 78 L33 94 M32 78 L35.5 93" stroke-width="1.4"/>
+    </g>
+    <rect x="17.5" y="75" width="5" height="5" rx="1.5" fill="#d4a541"/>
+    <rect x="29.5" y="75" width="5" height="5" rx="1.5" fill="#d4a541"/>
+  </symbol>
+  <symbol id="duck" viewBox="0 0 100 70">
+    <path d="M58 44 C70 36 86 34 97 26 C95 38 88 50 76 56" fill="#b86a31"/>
+    <ellipse cx="50" cy="52" rx="38" ry="15" fill="#c97a3a"/>
+    <path d="M14 54 C14 64 30 67 50 67 C70 67 84 63 88 55 C80 62 66 64 50 64 C32 64 20 61 14 54 Z" fill="#9c5326"/>
+    <path d="M22 48 C20 38 20 30 24 24 L40 28 C38 34 38 40 42 44 Z" fill="#c97a3a"/>
+    <circle cx="31" cy="20" r="14" fill="#d08544"/>
+    <path d="M24 12 C28 8 36 8 40 13" fill="none" stroke="#e7a56b" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M19 18 C12 16 5 17 1 21 C4 26 12 27 20 25 Z" fill="var(--beak)" stroke="rgba(0,0,0,.28)" stroke-width=".8"/>
+    <circle cx="28" cy="17" r="2.7" fill="#fff"/>
+    <circle cx="28" cy="17" r="1.5" fill="#2a1a12"/>
+    <path d="M46 44 C58 38 76 40 84 48 C76 56 60 58 48 54 Z" fill="#6b3a22"/>
+    <path d="M52 43 C62 39 74 40 82 46 L80 50 C72 45 62 44 54 47 Z" fill="#3f7a4e"/>
+    <path d="M48 47 C54 44 58 44 62 45 L60 49 C56 48 52 49 48 51 Z" fill="#b23a2e"/>
+    <path d="M56 51 C64 49 72 50 80 53" fill="none" stroke="#3f7a4e" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+  <section class="band gut hero">
+    <div class="wrap">
+      <div class="frame card-hero">
+        <svg class="ducks" viewBox="0 0 202 78" role="img" aria-label="A pair of carved wooden wedding ducks facing each other">
+          <use href="#duck" x="0" y="9" width="96" height="67" transform="translate(98 0) scale(-1 1)" style="--beak:#b23a2e"/>
+          <use href="#duck" x="100" y="6" width="100" height="70" style="--beak:#2f6e5a"/>
+        </svg>
+        <div class="in">
+          <div>
+            <h1 class="pair">
+              <span class="en">Minsu</span><span class="ko" lang="ko">민수</span>
+              <span class="amp">&amp;</span>
+              <span class="en">David</span><span class="ko" lang="ko">데이빗</span>
+            </h1>
+            <p class="sub">Korea House, Seoul</p>
+          </div>
+          <div>
+            <div class="days" aria-label="Possible dates">
+              <div class="day"><b>3</b><span>Thu, June</span></div>
+              <div class="day"><b>4</b><span>Fri, June</span></div>
+              <div class="day"><b>5</b><span>Sat, June</span></div>
+            </div>
+            <p class="window">One of these days in 2027. Please plan to be in Seoul for all three.</p>
+            <a class="btn" href="#rsvp">Let us know if you can come</a>
+          </div>
+        </div>
+      </div>
+      <div class="knotband" style="margin-top:14px" aria-hidden="true"><div class="boja" data-seed="5" data-knot="1" style="height:22px"></div><svg class="knot" viewBox="0 0 52 96"><use href="#knot"/></svg></div>
+    </div>
+  </section>
+
+  <section class="band tint gut" id="plan">
+    <div class="wrap two">
+      <div>
+        <h2>Plan your trip</h2>
+        <p class="lede">Korea House takes reservations only two months ahead, so we can't confirm the exact day until early April. Thank you for accommodating!</p>
+      </div>
+      <ol class="sched steps">
+        <li><span class="k">Now</span><div><h3>Book your trip</h3><p class="mute">Please be in Seoul from June 3 to June 5, 2027, and send us a reply below by <b style="font-weight:700;color:var(--ink)">March 1, 2027</b>.</p></div></li>
+        <li><span class="k">Early<br>April</span><div><h3>Final details and RSVP</h3><p class="mute">We will confirm the date and schedule, and ask about dietary restrictions.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band gut" id="day">
+    <div class="wrap two">
+      <div>
+        <h2>The day</h2>
+        <ol class="sched">
+          <li><span class="k">11:30</span><div><h3>Arrive</h3></div></li>
+          <li><span class="k">12:00</span><div><h3>Welcome and toast</h3></div></li>
+          <li><span class="k">12:15</span><div><h3>Lunch</h3></div></li>
+          <li><span class="k">14:00</span><div><h3>Photos</h3></div></li>
+          <li><span class="k">15:00</span><div><h3>Optional outing</h3></div></li>
+        </ol>
+      </div>
+      <div>
+        <div class="card venue">
+          <h3>Korea House<span class="ko">한국의집</span></h3>
+          <p class="mute">Opened in 1957 as a state guesthouse, Korea House sits at the foot of Namsan and serves Korean royal cuisine drawn from Joseon-era cookbooks.</p>
+          <dl>
+            <dt>Address</dt><dd>10 Toegye-ro 36-gil, Jung-gu, Seoul</dd>
+            <dt>Subway</dt><dd>Chungmuro Station, Lines 3 and 4, a short walk</dd>
+            <dt>Website</dt><dd><a href="https://www.kh.or.kr/kh">kh.or.kr</a></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint gut" id="seoul">
+    <div class="wrap">
+      <h2><span>About Seoul <span class="h2ko" lang="ko">서울</span></span></h2>
+      <div class="mapslot has-map" id="seoulMap"><iframe src="https://www.google.com/maps?q=Seoul,South+Korea&output=embed" title="Map of Seoul" style="border:0;border-radius:12px" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+
+  <section class="band gut" id="travel">
+    <div class="wrap two">
+      <div>
+        <h2>Travel</h2>
+      </div>
+      <div class="acc">
+        <details><summary>Entry</summary>
+          <p>Most countries are exempt from needing a visa but need a K-ETA, an online travel authorization. Approval usually takes less than 72 hours. Apply at <a href="https://www.k-eta.go.kr">k-eta.go.kr</a>.</p>
+        </details>
+        <details><summary>Weather in early June</summary>
+          <div class="temps"><div><b>27°C</b><small>81°F, typical high</small></div><div><b>18°C</b><small>64°F, typical low</small></div></div>
+          <p>Warm and mostly dry, a little humid. The rainy season usually starts late in the month. Bring a light layer for air-conditioned rooms and a small umbrella.</p>
+        </details>
+        <details><summary>Arriving and getting around</summary>
+          <p>Most international flights land at Incheon (ICN). The AREX express train reaches Seoul Station in under an hour. In the city, the subway covers almost everywhere we'll go, a T-money card works on subways and buses, and taxis are easy with the Kakao T app.</p>
+          <p><mark style="background:#fbeea6;color:var(--ink);padding:1px 4px;border-radius:2px">Download <a href="https://pages.map.naver.com/useful-tips?tab=intro">Naver Map</a> before you fly.</mark> <a href="https://datapang.com/main/travel-guide/naver-map-vs-google-maps-korea">Google Maps doesn't give detailed transit schedules or directions in Korea.</a> Naver Map shows subway and bus routes, live arrival times and walking directions, with an English setting.</p>
+        </details>
+        <details><summary>Where to stay</summary>
+          <p>Myeongdong, Chungmuro and Euljiro all keep Korea House within a short walk or one subway stop, with plenty of hotels at every price.</p>
+        </details>
+        <details><summary>Beyond Seoul</summary>
+          <dl class="side">
+            <dt>Busan <span class="ko" lang="ko">부산</span></dt>
+            <dd>Beaches, hillside villages and seafood markets on the south coast.</dd>
+            <dd class="how">By KTX train from Seoul Station: about 2 h 30<br>By air from Gimpo: about 1 h</dd>
+            <dt>Jeju <span class="ko" lang="ko">제주</span></dt>
+            <dd>A volcanic island with hiking trails and a dramatic coastline.</dd>
+            <dd class="how">By air from Gimpo: about 1 h 10</dd>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint gut" id="faq">
+    <div class="wrap two">
+      <div>
+        <h2>Questions</h2>
+        <p class="mute">Anything else? Leave a note in your reply, or text us!</p>
+      </div>
+      <div>
+        <details open><summary>Is there a ceremony?</summary><p>No. This is a reception only, with no formal ceremony to attend. The lunch is the celebration.</p></details>
+        <details><summary>What should I wear?</summary><p>Daytime formal.</p></details>
+        <details><summary>Can I bring a +1?</summary><p>Yes!</p></details>
+        <details><summary>What do the knot and the wooden ducks mean?</summary><p>The red knot is a dongsimgyeol (동심결), the "same-heart knot." Two loops are tied into one, a traditional Korean wish for two hearts joined as one.</p><p>The carved wooden ducks, wonang (원앙), are a classic Korean wedding symbol. Couples have long been given a pair as a wish for a faithful, lasting marriage.</p></details>
+        <details><summary>I have dietary needs.</summary><p>We'll ask about these in the final RSVP in early April.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gut" id="rsvp">
+    <div class="wrap"><div class="lanterns" aria-hidden="true"></div></div>
+    <div class="wrap two">
+      <div>
+        <h2>RSVP</h2>
+        <p class="lede">Please send us a reply by <b style="font-weight:700">March 1, 2027</b> so we know who to expect. We'll ask you to confirm in early April once the date is set.</p>
+      </div>
+      <div class="card" id="rsvpBox">
+        <form id="rsvpForm" novalidate>
+          <div class="full"><label class="f" for="name">Full name</label><input type="text" id="name" autocomplete="name"></div>
+          <div class="full"><label class="f" for="email">Email</label><input type="email" id="email" autocomplete="email"></div>
+          <div class="full">
+            <span class="f">Will you be able to make one of June 3, 4 or 5?</span>
+            <div class="choices" id="attendPick">
+              <label class="choice"><input type="radio" name="attend" value="Ecstatically yes" data-come="1" checked><span>Ecstatically yes</span></label>
+              <label class="choice"><input type="radio" name="attend" value="Regretfully yes" data-come="1"><span>Regretfully yes</span></label>
+              <label class="choice"><input type="radio" name="attend" value="Not sure yet" data-come="1"><span>Not sure yet</span></label>
+              <label class="choice"><input type="radio" name="attend" value="Ecstatically no" data-come="0"><span>Ecstatically no</span></label>
+              <label class="choice"><input type="radio" name="attend" value="Regretfully no" data-come="0"><span>Regretfully no</span></label>
+            </div>
+          </div>
+          <div class="full if-come plus">
+            <div>
+              <span class="f">Are you bringing a +1?</span>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="plus" id="plusNo" value="No" checked><span>Just me</span></label>
+                <label class="choice"><input type="radio" name="plus" id="plusYes" value="Yes"><span>Bringing a +1</span></label>
+              </div>
+            </div>
+            <div id="plusNameRow" hidden><label class="f" for="plusName">Their full name</label><input type="text" id="plusName" autocomplete="off"></div>
+          </div>
+          <div class="full"><label class="f" for="msg">A note for us</label><textarea id="msg" placeholder="Optional"></textarea></div>
+          <p class="err full" id="err" role="alert"></p>
+          <div class="full"><button class="btn" type="submit">Send reply</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gut">
+    <div class="wrap close">
+      <figure class="photo mat" id="photoFrame">
+        <div class="paper" aria-hidden="true"></div>
+        <img src="gate.jpg" alt="Minsu and David standing together in the wooden gate of Korea House" width="768" height="1024">
+      </figure>
+      <div class="signoff">
+        <p>Here's a photo of us on our last visit to Korea House. We can't wait to have you with us there!</p>
+        <div class="sig">Love, M&amp;D <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C5 15 1 11.5 1 7 C1 3.6 3.6 1 6.8 1 C9 1 10.9 2.3 12 4.2 C13.1 2.3 15 1 17.2 1 C20.4 1 23 3.6 23 7 C23 11.5 19 15 12 21 Z" fill="#b23a2e"/></svg></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="knotband" aria-hidden="true"><div class="boja" data-seed="17" data-knot="1" style="height:16px"></div><svg class="knot" viewBox="0 0 52 96"><use href="#knot"/></svg></div>
+<footer class="band gut">
+  <div class="wrap">
+    <div class="plate">
+      <div class="foot-names">Minsu &amp; David</div>
+      <p class="mute" style="margin:10px 0 0">Korea House, Seoul, June 3, 4 or 5, 2027</p>
+    </div>
+    <div class="plate">
+      <p style="margin-bottom:6px"><a href="mailto:mindyisminsu@gmail.com">mindyisminsu@gmail.com</a></p>
+      <p class="phones">Minsu <a href="tel:+12012143274">+1 (201) 214-3274</a><br>David <a href="tel:+13105608796">+1 (310) 560-8796</a></p>
+    </div>
+  </div>
+</footer>
+</div>
+<div class="stepstone" aria-hidden="true"></div>
+
+<script>
+{
+  // Paste your form service endpoint here, for example 'https://formspree.io/f/abcdwxyz'
+  const FORM_ENDPOINT = 'https://formspree.io/f/xjywnnnk';
+
+  const BOJA = ['#b8473a', '#2f4a7a', '#d4a541', '#5f7f5a', '#d99a9a', '#6b4a74', '#e6dccb', '#c9774a', '#8fa7c4'];
+  const drawBoja = el => {
+    const W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H) return;
+    let seed = Number(el.dataset.seed) || 1;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const out = [];
+    const split = (x, y, w, h, d) => {
+      const minS = Math.max(H < 40 ? 22 : 16, Math.min(W, H) / 7);
+      const canW = w > minS * 2, canH = h > minS * 2;
+      if (d <= 0 || (!canW && !canH) || (d < 3 && rnd() < .2)) { out.push([x, y, w, h]); return; }
+      const vert = canW && (!canH || w / h > 1.2 || (w / h > .8 && rnd() < .5));
+      const t = .3 + rnd() * .4;
+      if (vert) { const a = w * t; split(x, y, a, h, d - 1); split(x + a, y, w - a, h, d - 1); }
+      else { const a = h * t; split(x, y, w, a, d - 1); split(x, y + a, w, h - a, d - 1); }
+    };
+    split(0, 0, W, H, H < 40 ? 9 : 6);
+    const gap = el.dataset.knot ? `<rect x="${W / 2 - 30}" y="-1" width="60" height="${H + 2}" fill="var(--bg)"/>` : '';
+    let last = -1;
+    const rects = out.map(([x, y, w, h]) => {
+      let c; do { c = Math.floor(rnd() * BOJA.length); } while (c === last);
+      last = c;
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${BOJA[c]}" stroke="var(--bg)" stroke-width="1.6"/>`;
+    }).join('');
+    el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${rects}${gap}</svg>`;
+  };
+
+  const drawLanterns = el => {
+    const W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H) return;
+    const sag = t => 4 + 12 * Math.sin(Math.PI * t);
+    let s = `<path d="M0 4 Q${W / 2} 28 ${W} 4" fill="none" stroke="var(--wood)" stroke-width="1" opacity=".7"/>`;
+    const n = Math.max(5, Math.floor(W / 46));
+    for (let i = 0; i < n; i++) {
+      const x = W * (i + .5) / n, y = sag((i + .5) / n);
+      s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 6}" stroke="var(--wood)" stroke-width="1"/>`
+        + `<rect x="${x - 5}" y="${y + 6}" width="10" height="2.5" fill="var(--wood)"/>`
+        + `<rect x="${x - 7}" y="${y + 8.5}" width="14" height="11" fill="#b23a2e"/>`
+        + `<rect x="${x - 7}" y="${y + 19.5}" width="14" height="11" fill="#2b4a8b"/>`
+        + `<rect x="${x - 5}" y="${y + 30.5}" width="10" height="2.5" fill="var(--wood)"/>`
+        + `<line x1="${x}" y1="${y + 33}" x2="${x}" y2="${y + 40}" stroke="#b23a2e" stroke-width="1.2"/>`;
+    }
+    el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  };
+
+  const drawGate = el => {
+    const W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H) return;
+    const top = H * .08, ridgeH = 6, eave = H * .54, lift = H * .13, wing = W * .16, lt = eave + 11;
+    const eaveY = x => x < wing ? eave - lift * Math.pow(1 - x / wing, 2) : x > W - wing ? eave - lift * Math.pow(1 - (W - x) / wing, 2) : eave;
+    const roof = `M0 ${eave - lift} Q${wing / 2} ${eave} ${wing} ${eave} L${W - wing} ${eave} Q${W - wing / 2} ${eave} ${W} ${eave - lift} L${W} ${top + ridgeH} L0 ${top + ridgeH} Z`;
+    let s = `<defs><linearGradient id="tileg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55585b"/><stop offset="1" stop-color="#7a7d80"/></linearGradient><clipPath id="roofclip"><path d="${roof}"/></clipPath><symbol id="makse" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#5d6063"/><circle cx="15" cy="15" r="11.2" fill="none" stroke="#a9acad" stroke-width=".9"/><g fill="#c9cbcb"><circle cx="15" cy="5.6" r="1.1"/><circle cx="21.6" cy="8.4" r="1.1"/><circle cx="24.4" cy="15" r="1.1"/><circle cx="21.6" cy="21.6" r="1.1"/><circle cx="15" cy="24.4" r="1.1"/><circle cx="8.4" cy="21.6" r="1.1"/><circle cx="5.6" cy="15" r="1.1"/><circle cx="8.4" cy="8.4" r="1.1"/></g><g fill="#d9dbdb"><ellipse cx="15" cy="11" rx="2" ry="3.6"/><ellipse cx="15" cy="19" rx="2" ry="3.6"/><ellipse cx="11" cy="15" rx="3.6" ry="2"/><ellipse cx="19" cy="15" rx="3.6" ry="2"/></g><circle cx="15" cy="15" r="1.8" fill="#5d6063"/></symbol></defs>`;
+    s += `<rect x="0" y="${top + ridgeH}" width="${W}" height="${lt - top - ridgeH}" fill="#2e2119"/>`;
+    s += `<path d="${roof}" fill="url(#tileg)"/><g clip-path="url(#roofclip)" stroke="#4f5255" stroke-width="2" opacity=".55">`;
+    const tn = Math.round(W / 11), ts = W / tn;
+    for (let i = 0; i <= tn; i++) { const x = (ts * i).toFixed(1); s += `<line x1="${x}" y1="${top + ridgeH}" x2="${x}" y2="${eave}"/>`; }
+    s += `</g><rect x="0" y="${top}" width="${W}" height="${ridgeH}" fill="#3f4245"/><rect x="0" y="${top + ridgeH - 1}" width="${W}" height="1" fill="#8d9093" opacity=".5"/>`;
+    const R = W < 600 ? 8 : 10.5, cn = Math.max(8, Math.round((W - 16) / (R * 2.6))), cs = (W - 16) / cn;
+    for (let i = 0; i < cn; i++) {
+      const x = 8 + cs * (i + .5), y = eaveY(x) - 1;
+      s += `<use href="#makse" x="${(x - R).toFixed(1)}" y="${(y - R).toFixed(1)}" width="${2 * R}" height="${2 * R}"/>`;
+    }
+    const lh = H - lt - 3;
+    s += `<rect x="0" y="${lt}" width="${W}" height="${lh}" fill="#4b3324"/>`;
+    const bn = Math.max(6, Math.round(W / 34)), bs = W / bn;
+    for (let i = 0; i < bn; i++) s += `<rect x="${(bs * (i + .5) - 7).toFixed(1)}" y="${lt}" width="14" height="${(lh * .55).toFixed(1)}" fill="#5e4130"/>`;
+    s += `<rect x="0" y="${H - 3}" width="${W}" height="3" fill="#2f2016"/>`;
+    el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  };
+
+  const draw = el => (el.id === 'gatetop' ? drawGate : el.classList.contains('lanterns') ? drawLanterns : drawBoja)(el);
+  const drawObserver = new ResizeObserver(entries => entries.forEach(e => draw(e.target)));
+  document.querySelectorAll('.boja,.lanterns,#gatetop').forEach(el => drawObserver.observe(el));
+
+
+
+  const photoFrame = document.getElementById('photoFrame');
+  const paperEl = photoFrame.querySelector('.paper');
+  const drawPaper = () => {
+    const W = photoFrame.clientWidth, H = photoFrame.clientHeight, o = 8;
+    if (!W || !H) return;
+    let seed = 23;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const pts = [], fib = [];
+    const edge = (x0, y0, x1, y1, nx, ny, ph) => {
+      const L = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(L / 2.4);
+      for (let i = 0; i < n; i++) {
+        const t = i / n, d = t * L;
+        const j = (rnd() - .5) * 1.8 + 1.3 * Math.sin(d / 11 + ph) + .8 * Math.sin(d / 4.3 + ph * 2) - 1.2;
+        const x = x0 + (x1 - x0) * t + o + nx * j, y = y0 + (y1 - y0) * t + o + ny * j;
+        pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
+        if (rnd() < .4) {
+          const len = 1.5 + rnd() * rnd() * 7, lat = (rnd() - .5) * 4;
+          fib.push(`M${x.toFixed(1)} ${y.toFixed(1)} q${(nx * len * .5 + ny * lat).toFixed(1)} ${(ny * len * .5 + nx * lat).toFixed(1)} ${(nx * len + ny * lat * .6).toFixed(1)} ${(ny * len + nx * lat * .6).toFixed(1)}`);
+        }
+      }
+    };
+    edge(0, 0, W, 0, 0, -1, 1); edge(W, 0, W, H, 1, 0, 2); edge(W, H, 0, H, 0, 1, 3); edge(0, H, 0, 0, -1, 0, 4);
+    const d = 'M' + pts.join(' L') + ' Z';
+    paperEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W + 2 * o} ${H + 2 * o}"><defs><filter id="hanjiTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .11 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><g fill="none" stroke="#fffdf8" stroke-linecap="round">${fib.map((f, i) => `<path d="${f}" stroke-width="${(.5 + (i * 37 % 7) / 10).toFixed(1)}"/>`).join('')}</g><path d="${d}" fill="#fffdf8"/><path d="${d}" fill="#000" filter="url(#hanjiTex)"/></svg>`;
+  };
+  const paperObserver = new ResizeObserver(drawPaper);
+  paperObserver.observe(photoFrame);
+
+  const hdr = document.querySelector('header');
+  const setHdr = () => document.documentElement.style.setProperty('--hdr', hdr.offsetHeight + 8 + 'px');
+  const hdrObserver = new ResizeObserver(setHdr);
+  hdrObserver.observe(hdr);
+  const intro = document.getElementById('intro');
+  {
+    let seen = false;
+    try { seen = sessionStorage.getItem('md-intro') === '1'; } catch (e) {}
+    const to = new URLSearchParams(location.search).get('to');
+    if (to) document.getElementById('introTo').textContent = 'To ' + to.trim().slice(0, 40);
+    if (!seen && !location.hash) {
+      intro.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let opened = false;
+      const close = () => {
+        try { sessionStorage.setItem('md-intro', '1'); } catch (e) {}
+        intro.classList.add('gone');
+        document.documentElement.style.overflow = '';
+        setTimeout(() => { intro.hidden = true; }, reduce ? 0 : 700);
+      };
+      const open = () => {
+        if (opened) { close(); return; }
+        opened = true;
+        intro.classList.add('open');
+        setTimeout(() => intro.classList.add('rise'), reduce ? 0 : 650);
+        setTimeout(close, reduce ? 900 : 3400);
+      };
+      document.getElementById('introEnv').addEventListener('click', open);
+      document.getElementById('introSkip').addEventListener('click', close);
+      intro.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    }
+  }
+  const $ = id => document.getElementById(id);
+  const form = $('rsvpForm'), box = $('rsvpBox'), err = $('err');
+  const comeOnly = [...form.querySelectorAll('.if-come')];
+  const chosen = () => form.querySelector('input[name=attend]:checked');
+  const sync = () => {
+    const come = chosen().dataset.come === '1';
+    comeOnly.forEach(el => { el.hidden = !come; });
+    $('plusNameRow').hidden = !(come && $('plusYes').checked);
+  };
+  form.addEventListener('change', sync);
+  sync();
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('name').value.trim(), email = $('email').value.trim();
+    if (!name) { err.textContent = 'Please add your name.'; $('name').focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Please add an email we can reach you at.'; $('email').focus(); return; }
+    const attend = chosen().value, come = chosen().dataset.come === '1';
+    const plus = come && $('plusYes').checked, plusName = $('plusName').value.trim();
+    if (plus && !plusName) { err.textContent = "Please add your +1's name."; $('plusName').focus(); return; }
+    if (!FORM_ENDPOINT) { err.textContent = 'This form is not connected yet. Please text us your reply for now.'; return; }
+    const sendBtn = form.querySelector('button[type=submit]');
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; err.textContent = '';
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, reply: attend, plus_one: come ? (plus ? 'Yes' : 'No') : '', plus_one_name: plus ? plusName : '', note: $('msg').value.trim() })
+      });
+      if (!res.ok) throw new Error(String(res.status));
+    } catch (x) {
+      err.textContent = "Sorry, your reply didn't go through. Please try again, or text us.";
+      sendBtn.disabled = false; sendBtn.textContent = 'Send reply';
+      return;
+    }
+    sendBtn.disabled = false; sendBtn.textContent = 'Send reply';
+    const items = [['Name', name], ['Email', email], ['Reply', attend]];
+    if (come) items.push(['+1', plus ? plusName : 'None']);
+    if ($('msg').value.trim()) items.push(['Note', $('msg').value.trim()]);
+    const done = document.createElement('div');
+    done.className = 'done';
+    const h = document.createElement('h3');
+    h.textContent = come ? 'Thank you. We will email you in April with the confirmed date.' : 'Thank you for letting us know. You will be missed.';
+    const dl = document.createElement('dl');
+    items.forEach(([k, v]) => {
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      dl.append(dt, dd);
+    });
+    const edit = document.createElement('button');
+    edit.className = 'linkbtn'; edit.type = 'button'; edit.textContent = 'Change my reply';
+    edit.addEventListener('click', () => { done.remove(); form.hidden = false; $('name').focus(); });
+    done.append(h, dl, edit);
+    form.hidden = true;
+    box.append(done);
+  });
+}
+</script>
+</body>
+</html>
