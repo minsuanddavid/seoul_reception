@@ -110,7 +110,7 @@ p{margin:0 0 12px}
 .env .card .ko{font:500 calc(var(--h) * .03)/1 "Noto Serif KR",serif;letter-spacing:.08em;color:var(--wood);margin:calc(var(--h) * .03) 0 calc(var(--h) * .028)}
 .env .card .when{font-size:calc(var(--h) * .028);line-height:1.55;color:var(--mute)}
 .env .front{position:absolute;inset:0;z-index:3;border-radius:2px;box-shadow:0 2px 3px rgba(60,40,20,.14),0 20px 36px -20px rgba(60,40,20,.45)}
-.env .to{position:absolute;left:0;right:0;top:58%;text-align:center;font:400 calc(var(--h) * .046)/1.2 var(--en);color:var(--wood)}
+.env .to{position:absolute;left:8%;right:8%;top:58%;transform:translateY(-50%);text-align:center;font-family:"Gowun Batang",serif;font-size:calc(var(--h) * .046);font-weight:400;line-height:1.4;white-space:pre-line;color:var(--wood)}
 .env .flap{position:absolute;left:0;right:0;top:0;height:15%;z-index:4;transform-origin:50% 0;transition:transform .75s ease-in-out;transform-style:preserve-3d}
 .env .flap span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,100% 0,95% 82%,90% 100%,10% 100%,5% 82%)}
 .env .flap .out{transform:translateZ(.2px)}
@@ -610,8 +610,8 @@ footer .plate{background:var(--band);padding:4px 10px 4px 0}
   cardObserver.observe(cardBg);
   {
     const to = new URLSearchParams(location.search).get('to');
-    if (to) document.getElementById('introTo').textContent = 'To ' + to.trim().slice(0, 40);
-    if (!location.hash) {
+     if (to) document.getElementById('introTo').textContent =to.trim().slice(0, 40).replace(/\s*&\s*/g, '\n&\n');
+     if (!location.hash) {
       intro.hidden = false;
       document.documentElement.style.overflow = 'hidden';
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
